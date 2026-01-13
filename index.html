@@ -27,6 +27,14 @@ body {
 }
 
 /* CORAZÓN */
+.heart-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
 .heart-container {
     width: 280px;
     animation: beat 1.3s infinite ease-in-out;
@@ -39,13 +47,6 @@ body {
     50% { transform: scale(1); }
     75% { transform: scale(1.12); }
     100% { transform: scale(1); }
-}
-
-.heart-wrapper {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
 }
 
 .name {
@@ -64,7 +65,7 @@ body {
     color: #222;
 }
 
-/* BOTÓN */
+/* BOTÓN MÚSICA */
 .play-btn {
     margin-top: 20px;
     padding: 12px 30px;
@@ -99,6 +100,49 @@ body {
         opacity: 0;
     }
 }
+
+/* MENSAJE */
+.message-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.message-box {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 90%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    animation: pop 0.5s ease;
+}
+
+.message-box p {
+    font-size: 28px;
+    font-weight: 600;
+    color: #e60026;
+}
+
+.message-box button {
+    margin-top: 25px;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #e60026;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+@keyframes pop {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
 </style>
 </head>
 
@@ -106,7 +150,7 @@ body {
 
 <div class="date">31 / 10 / 25</div>
 
-<div class="heart-wrapper">
+<div class="heart-wrapper" onclick="showMessage()">
     <svg class="heart-container" viewBox="0 0 512 512">
         <path d="M256 472s-36.6-32.8-75.4-68.5C110.8 341.3 48 284.7 48 198.3 48 132.7 99.7 80 165.3 80c38.7 0 75.1 18.8 96.7 48.3C283.6 98.8 320 80 358.7 80 424.3 80 476 132.7 476 198.3c0 86.4-62.8 143-132.6 205.2C292.6 439.2 256 472 256 472z"
         fill="#e60026"/>
@@ -122,9 +166,25 @@ body {
     <source src="ariana.mp3" type="audio/mpeg">
 </audio>
 
+<!-- MENSAJE -->
+<div id="loveMessage" class="message-overlay">
+    <div class="message-box">
+        <p>¿QUIERES PASAR EL RESTO DE NUESTRAS VIDAS JUNTOS?</p>
+        <button onclick="closeMessage()">Cerrar 💖</button>
+    </div>
+</div>
+
 <script>
 function playMusic() {
     document.getElementById("music").play();
+}
+
+function showMessage() {
+    document.getElementById("loveMessage").style.display = "flex";
+}
+
+function closeMessage() {
+    document.getElementById("loveMessage").style.display = "none";
 }
 
 /* pétalos */
